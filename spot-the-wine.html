@@ -1,439 +1,288 @@
 <!DOCTYPE html>
-<!-- Deploy trigger: 2026-08-18 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Spot the Wine - An invitation to discover, document, and share the visual and material culture of wine through a simple app.">
+  <meta name="description" content="Spot the Wine - Mapping wine's visual heritage across the world. An open archive of traces, places, traditions, and makers.">
   <title>Spot the Wine | Runic Grapes</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="images/logo.png" type="image/png">
 
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
   <!-- Open Graph -->
   <meta property="og:title" content="Spot the Wine | Runic Grapes">
-  <meta property="og:description" content="An invitation to discover, document, and share the visual and material culture of wine through a simple app.">
+  <meta property="og:description" content="Mapping wine's visual heritage across the world. An open archive of traces, places, traditions, and makers.">
   <meta property="og:image" content="https://runicgrapes.com/images/logo.png">
   <meta property="og:url" content="https://runicgrapes.com/spot-the-wine.html">
   <meta property="og:type" content="website">
 
   <style>
     .stw-hero {
-      padding: var(--space-3xl) 0 var(--space-md);
+      padding: var(--space-3xl) 0 var(--space-xl);
       text-align: center;
       background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-white) 100%);
-      position: relative;
-      overflow: hidden;
     }
 
     .stw-hero__tagline {
       font-size: var(--text-lg);
       color: var(--color-navy);
-      max-width: 580px;
+      max-width: 550px;
       margin: var(--space-md) auto 0;
       line-height: 1.6;
     }
 
-    .stw-hero__video {
-      width: 65%;
-      max-width: 650px;
-      height: auto;
-      margin-top: var(--space-lg);
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-      opacity: 0.5;
-    }
-
-    @media (max-width: 768px) {
-      .stw-hero__video {
-        width: 100%;
-        max-width: none;
-      }
-    }
-
     .stw-section {
       padding: var(--space-2xl) 0;
-      position: relative;
     }
 
     .stw-section h2 {
-      margin-bottom: var(--space-lg);
+      margin-bottom: var(--space-md);
       font-size: var(--text-2xl);
     }
 
-    .stw-prose {
+    .stw-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
       font-size: var(--text-base);
-      color: var(--color-navy);
       line-height: 1.8;
-    }
-
-    .stw-prose p {
-      margin-bottom: var(--space-md);
-    }
-
-    .stw-prose p:last-child {
-      margin-bottom: 0;
-    }
-
-    .stw-emphasis {
-      font-style: italic;
-      color: var(--color-burgundy);
-    }
-
-    .stw-how {
-      margin-top: var(--space-md);
-    }
-
-    .stw-how__layout {
-      display: flex;
-      gap: var(--space-lg);
-      align-items: center;
-    }
-
-    .stw-how__modes {
-      flex: 1;
-    }
-
-    .stw-how__mockup img {
-      max-height: 230px;
-      width: auto;
-    }
-
-    .stw-how__mode {
-      margin-bottom: var(--space-md);
-      padding: var(--space-md);
-      background: var(--color-white);
-      border-radius: 8px;
-      box-shadow: var(--shadow-sm);
-      border-left: 3px solid var(--color-olive);
-    }
-
-    .stw-how__mode:last-child {
-      border-left-color: var(--color-burgundy);
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 900px) {
-      .stw-how__layout {
-        flex-direction: column;
-      }
-
-      .stw-how__mockup .stw-inline-mockup {
-        max-width: 145px;
-      }
-    }
-
-    .stw-how__mode-title {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      color: var(--color-burgundy);
-      margin-bottom: var(--space-sm);
-      text-transform: lowercase;
-    }
-
-    .stw-how__mode p {
-      margin-bottom: var(--space-sm);
-    }
-
-    .stw-how__mode p:last-child {
-      margin-bottom: 0;
-    }
-
-    .stw-pilot {
-      background: var(--color-burgundy);
-      color: var(--color-white);
-      padding: var(--space-xl);
-      border-radius: 8px;
-      margin-top: var(--space-xl);
-    }
-
-    .stw-pilot p {
-      opacity: 0.95;
-      margin-bottom: var(--space-md);
-    }
-
-    .stw-pilot p:last-child {
-      margin-bottom: 0;
-    }
-
-    .stw-founder {
-      margin-top: var(--space-lg);
-    }
-
-    .stw-founder p {
-      margin-bottom: var(--space-md);
-    }
-
-    .stw-founder__photo-wrap {
-      float: right;
-      margin: 0 0 var(--space-md) var(--space-lg);
-      text-align: center;
-    }
-
-    .stw-founder__photo {
-      width: 210px;
-      height: auto;
-      object-fit: cover;
-      border-radius: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stw-founder__caption {
-      font-size: var(--text-sm);
       color: var(--color-navy);
-      opacity: 0.7;
-      font-style: italic;
-      margin-top: var(--space-xs);
     }
 
-    .stw-closing {
-      text-align: center;
-      padding: var(--space-3xl) 0;
-      position: relative;
+    .stw-intro p {
+      margin-bottom: var(--space-sm);
     }
 
-    .stw-closing p {
-      font-size: var(--text-lg);
-      max-width: 600px;
-      margin: 0 auto var(--space-md);
-      line-height: 1.7;
-    }
-
-    .stw-closing__final {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      color: var(--color-burgundy);
+    .stw-intro__aim {
       margin-top: var(--space-lg);
-    }
-
-    .stw-decor {
-      position: absolute;
-      width: 350px;
-      height: auto;
-      opacity: 0.12;
-      pointer-events: none;
-    }
-
-    @media (max-width: 768px) {
-      .stw-decor {
-        width: 180px;
-        opacity: 0.1;
-      }
-    }
-
-    .stw-mockups {
-      padding: var(--space-2xl) 0;
+      padding: var(--space-md) var(--space-lg);
       background: var(--color-cream);
-      text-align: center;
-    }
-
-    .stw-mockups h2 {
-      margin-bottom: var(--space-md);
-    }
-
-    .stw-mockups__subtitle {
-      font-size: var(--text-lg);
-      color: var(--color-navy);
-      max-width: 600px;
-      margin: 0 auto var(--space-xl);
-      line-height: 1.6;
-    }
-
-    .stw-mockups__image {
-      max-width: 100%;
-      height: auto;
       border-radius: 8px;
+      border-left: 3px solid var(--color-burgundy);
+      font-style: italic;
+      color: var(--color-burgundy);
     }
 
-    .stw-mockups__categories {
-      display: flex;
-      justify-content: center;
-      gap: var(--space-lg);
-      margin-top: var(--space-xl);
-      flex-wrap: wrap;
+    /* Map Section */
+    .stw-map-section {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      background: var(--color-cream);
     }
 
-    .stw-mockups__category {
+    .stw-map-section__header {
       text-align: center;
-      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
     }
 
-    .stw-mockups__category-name {
-      font-family: var(--font-display);
+    .stw-map-section__count {
       font-size: var(--text-lg);
       color: var(--color-burgundy);
-      margin-bottom: var(--space-xs);
-      text-transform: lowercase;
+      margin-top: var(--space-sm);
     }
 
-    .stw-mockups__category-desc {
-      font-size: var(--text-sm);
-      color: var(--color-navy);
-      opacity: 0.8;
-    }
-
-    .stw-inline-mockup {
-      max-width: 185px;
-      height: auto;
-      border-radius: 12px;
+    .stw-map-container {
+      height: 500px;
+      border-radius: 8px;
+      overflow: hidden;
       box-shadow: var(--shadow-md);
     }
 
-    .stw-mockup-pair {
-      display: flex;
-      gap: var(--space-lg);
-      justify-content: center;
-      align-items: flex-start;
-      margin: var(--space-xl) 0;
-    }
-
-    .stw-traces-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-md);
-      margin: var(--space-xl) 0;
-    }
-
-    .stw-traces-grid img {
+    #stw-map {
+      height: 100%;
       width: 100%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: var(--shadow-sm);
     }
 
-    .stw-traces-grid figure {
+    .stw-map-legend {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .stw-map-legend__item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--text-sm);
+      color: var(--color-navy);
+    }
+
+    .stw-map-legend__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .stw-map-legend__dot--trace { background: #891e19; }
+    .stw-map-legend__dot--place { background: #5f8415; }
+    .stw-map-legend__dot--tradition { background: #ffb422; }
+    .stw-map-legend__dot--maker { background: #2b3249; }
+
+    /* Custom Leaflet popup */
+    .stw-popup {
+      min-width: 200px;
+      max-width: 280px;
+    }
+
+    .stw-popup__image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .stw-popup__title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--color-burgundy);
+      margin: 0 0 4px 0;
+      text-transform: lowercase;
+    }
+
+    .stw-popup__location {
+      font-size: 12px;
+      color: var(--color-navy);
+      opacity: 0.7;
+      margin: 0 0 8px 0;
+    }
+
+    .stw-popup__desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-navy);
       margin: 0;
     }
 
-    .stw-traces-grid figcaption {
-      font-size: var(--text-sm);
-      color: var(--color-navy);
-      opacity: 0.8;
-      margin-top: var(--space-xs);
-      text-align: center;
+    .stw-popup__category {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .stw-popup__category--trace { background: #891e19; color: white; }
+    .stw-popup__category--place { background: #5f8415; color: white; }
+    .stw-popup__category--tradition { background: #ffb422; color: #333; }
+    .stw-popup__category--maker { background: #2b3249; color: white; }
+
+    /* Categories */
+    .stw-categories {
+      padding: var(--space-2xl) 0;
+    }
+
+    .stw-categories__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
     }
 
     @media (max-width: 768px) {
-      .stw-traces-grid {
+      .stw-categories__grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 480px) {
-      .stw-traces-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stw-mockup-pair .stw-inline-mockup {
-      max-width: 160px;
-    }
-
-    .stw-mockup-single {
+    .stw-category {
       text-align: center;
-      margin: var(--space-xl) 0;
+      padding: var(--space-lg);
+      background: var(--color-white);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--color-burgundy);
     }
 
-    .stw-mockup-single .stw-inline-mockup {
-      max-width: 200px;
+    .stw-category__name {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: var(--color-burgundy);
+      margin-bottom: var(--space-sm);
+      text-transform: lowercase;
     }
 
-    .stw-how__mode-content {
-      display: flex;
-      gap: var(--space-xl);
-      align-items: center;
+    .stw-category__desc {
+      font-size: var(--text-sm);
+      color: var(--color-navy);
+      line-height: 1.6;
     }
 
-    .stw-how__mode-text {
-      flex: 1;
+    /* Makers */
+    .stw-makers {
+      padding: var(--space-2xl) 0;
+      background: var(--color-burgundy);
+      color: var(--color-white);
+      text-align: center;
     }
 
-    .stw-how__mode-mockups {
-      display: flex;
-      gap: var(--space-md);
-      flex-shrink: 0;
+    .stw-makers h2 {
+      color: var(--color-white);
     }
 
-    .stw-how__mode-mockups .stw-inline-mockup {
-      max-width: 135px;
+    .stw-makers__text {
+      max-width: 600px;
+      margin: 0 auto var(--space-lg);
+      font-size: var(--text-base);
+      line-height: 1.8;
+      opacity: 0.95;
     }
 
-    /* Lightbox */
-    .stw-enlargeable {
-      cursor: zoom-in;
-      transition: opacity 0.2s ease;
-    }
-
-    .stw-enlargeable:hover {
-      opacity: 0.85;
-    }
-
-    .stw-lightbox {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.9);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .stw-lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .stw-lightbox img {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
+    .stw-makers__cta {
+      display: inline-block;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-white);
+      color: var(--color-burgundy);
+      text-decoration: none;
       border-radius: 4px;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      font-weight: 500;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .stw-lightbox__close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      font-size: 40px;
-      color: white;
-      cursor: pointer;
-      opacity: 0.8;
-      transition: opacity 0.2s;
+    .stw-makers__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
-    .stw-lightbox__close:hover {
-      opacity: 1;
+    /* Story */
+    .stw-story {
+      padding: var(--space-2xl) 0;
     }
 
-    @media (max-width: 900px) {
-      .stw-how__mode-content {
-        flex-direction: column;
-      }
+    .stw-story__content {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: var(--text-base);
+      line-height: 1.8;
+      color: var(--color-navy);
+    }
 
-      .stw-how__mode-mockups {
-        justify-content: center;
-        width: 100%;
-      }
+    .stw-story__content p {
+      margin-bottom: var(--space-md);
+    }
 
-      .stw-how__mode-mockups .stw-inline-mockup {
-        max-width: 120px;
-      }
+    .stw-story__content p:last-child {
+      margin-bottom: 0;
+    }
 
-      .stw-mockup-pair .stw-inline-mockup {
-        max-width: 135px;
-      }
+    .stw-story__emphasis {
+      font-style: italic;
+      color: var(--color-burgundy);
+    }
 
-      .stw-mockup-pair {
-        gap: var(--space-sm);
-      }
+    /* Leaflet overrides */
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      padding: 0;
+    }
+
+    .leaflet-popup-content {
+      margin: 12px;
     }
   </style>
 </head>
@@ -470,219 +319,99 @@
     <div class="container">
       <h1>spot the wine</h1>
       <p class="stw-hero__tagline">
-        An invitation to discover, document, and share the visual and material culture of wine through a simple app.
+        Mapping wine's visual heritage across the world. An open archive of traces, places, traditions, and makers.
       </p>
-      <video class="stw-hero__video" autoplay muted loop playsinline>
-        <source src="images/stw-hero-video.mp4" type="video/mp4">
-      </video>
     </div>
   </section>
 
-  <!-- The Discovery -->
+  <!-- Intro -->
   <section class="stw-section">
-    <img src="images/olgun salkim.png" alt="" class="stw-decor" style="top: 8%; right: 5%;">
-    <div class="container container--text">
-      <h2>the discovery</h2>
-      <div class="stw-prose">
-        <p>Wine leaves its traces wherever it takes root.</p>
-
-        <p>These traces can be found in every corner of culture: in the lyrics of a song, in agricultural traditions, in the flavours of a cuisine, or in visual and material culture. As an art historian, the last of these interests me most.</p>
-
-        <p>Vines appear in architectural details. Gods and goddesses once worshipped take shape around the wine cup. Harvests are depicted, wine is celebrated, and the joy of drinking this ancient beverage is expressed in countless ways across Europe's wine lands.</p>
-
-        <div class="stw-traces-grid">
-          <figure>
-            <img src="images/traces/bilbao-column.jpg" alt="Column by Philippe Starck, Azkuna Zentroa, Bilbao">
-            <figcaption>Column by Philippe Starck, Azkuna Zentroa, Bilbao</figcaption>
-          </figure>
-          <figure>
-            <img src="images/traces/berlin-glass.png" alt="Small bronze banqueter from Samos, Berlin">
-            <figcaption>Small bronze banqueter from Samos, Berlin</figcaption>
-          </figure>
-          <figure>
-            <img src="images/traces/jean-luc.png" alt="Contemporary artwork of Jean-Luc Maniouloux">
-            <figcaption>Contemporary artwork of Jean-Luc Maniouloux</figcaption>
-          </figure>
-        </div>
-
-        <p>To my surprise, however, these traces are often overlooked — or even invisible — in the context of wine tourism. Wine tourism today is certainly much more than simply tasting and buying wine, but I believe the art-historical dimension of wine culture is still waiting to be fully integrated.</p>
-
-        <p>This is not an observation I arrived at through data. It comes from experience.</p>
-
-        <div class="stw-traces-grid">
-          <figure>
-            <img src="images/traces/sagrada-familia.jpg" alt="Details from Sagrada Familia, Barcelona">
-            <figcaption>Details from Sagrada Familia, Barcelona</figcaption>
-          </figure>
-          <figure>
-            <img src="images/traces/strasbourg-ceramic.jpg" alt="Work of a local ceramicist, Strasbourg">
-            <figcaption>Work of a local ceramicist, Strasbourg</figcaption>
-          </figure>
-          <figure>
-            <img src="images/traces/esslingen-winepress.jpg" alt="Historic wine press on a street, Esslingen">
-            <figcaption>Historic wine press on a street, Esslingen</figcaption>
-          </figure>
-        </div>
-
-        <p>I have studied art history for many years, but wine is a relatively new terrain for me. After falling in love with wine, I began my own quest to hunt down its imagery. I have travelled through wine regions across Europe — from Bordeaux to Kefalonia, Rioja to Franken, Sicily to Niederösterreich, Lisboa to Dalmatia — and started a personal archive of whatever I encounter: a grape carved above a doorway, a freestanding sculpture holding a glass, the work of a contemporary artist or craftsperson displayed in a shop window or gallery.</p>
-
-        <div class="stw-traces-grid">
-          <figure>
-            <img src="images/traces/andlau-bear.jpg" alt="A bronze bear clutching grapes in the village square, Andlau">
-            <figcaption>A bronze bear clutching grapes in the village square, Andlau</figcaption>
-          </figure>
-          <figure>
-            <img src="images/traces/mosel-wall.png" alt="Harvest scene on a village wall, Mosel">
-            <figcaption>Harvest scene on a village wall, Mosel</figcaption>
-          </figure>
-          <figure>
-            <img src="images/traces/marsala-altar.jpg" alt="Altar detail with wine offering, Marsala, Sicily">
-            <figcaption>Altar detail with wine offering, Marsala, Sicily</figcaption>
-          </figure>
-        </div>
-
-        <p>With every discovery, I am amazed by the richness of the materials and the layers of meaning they contain. And perhaps that should not be surprising, considering how deeply rooted wine is in the cultural heritage of Europe.</p>
-
-        <p class="stw-emphasis">Spotting the wine has become my personal ritual whenever I visit a wine region. But I cannot resist the urge to invite other wine lovers into this rewarding activity — not only to help us understand wine culture more deeply, but also to learn about its history, support local communities, discover the people who keep its traditions alive, and experience a wine region to its fullest.</p>
+    <div class="container">
+      <div class="stw-intro">
+        <p>Wine leaves traces wherever it takes root. Carved doorways, weathered sculptures, harvest murals, the work of local makers. These traces surround us in every wine region but often go unnoticed.</p>
+        <p class="stw-intro__aim">The aim is simple: make wine's visual heritage visible and accessible to everyone.</p>
       </div>
     </div>
   </section>
 
-  <!-- The Invitation -->
-  <section class="stw-section section--cream">
-    <img src="images/basit dal.png" alt="" class="stw-decor" style="top: 15%; right: 2%;">
-    <div class="container container--text">
-      <h2>the invitation</h2>
-      <div class="stw-prose">
-        <p>Spot the Wine is an invitation to look closer — to see how varied and vast wine culture actually is.</p>
+  <!-- Map -->
+  <section class="stw-map-section">
+    <div class="container">
+      <div class="stw-map-section__header">
+        <h2>explore the map</h2>
+        <p class="stw-map-section__count"><span id="spot-count">0</span> spots documented</p>
+      </div>
 
-        <p>It is a way for wine lovers to discover, document, and share the visual and material culture of wine — the traces that surround us in every wine region but often go unnoticed.</p>
+      <div class="stw-map-container">
+        <div id="stw-map"></div>
+      </div>
 
-        <figure style="max-width: 900px; margin: var(--space-xl) auto; text-align: center;">
-          <img src="images/collage-traces.png" alt="Visual collage showing how Spot the Wine works: photographing a Bacchus sculpture, viewing spot information, and exploring the Bacchus theme across Europe" style="width: 100%; display: block;">
-          <figcaption style="font-size: var(--text-sm); color: var(--color-navy); opacity: 0.8; margin-top: var(--space-sm); font-style: italic;">A single discovery opens a window onto an entire iconographic tradition across Europe.</figcaption>
-        </figure>
-
-        <p>The idea is simple: when visiting a wine region, you move with an intention to see these traces. Vine motifs on a church portal, a Bacchus mask above a tavern door, an antique wine press in a village square, hand-thrown wine cups by a local potter, a harvest procession through the vineyards. Each discovery joins a growing, crowdsourced archive, all accessible through a simple app. What you find, others can explore. What others find, you can follow.</p>
-
-        <div class="stw-mockup-pair" style="max-width: 100%; margin: var(--space-lg) 0;">
-          <img src="images/stw-mockup-welcome.png" alt="Welcome to Spot the Wine" class="stw-inline-mockup">
-          <img src="images/stw-mockup-region.png" alt="Choose a wine region" class="stw-inline-mockup">
+      <div class="stw-map-legend">
+        <div class="stw-map-legend__item">
+          <span class="stw-map-legend__dot stw-map-legend__dot--trace"></span>
+          <span>Traces</span>
         </div>
-
-        <p>Over time, a new map emerges: not of wineries and tasting rooms, but of the cultural layer that gives each wine region its character.</p>
+        <div class="stw-map-legend__item">
+          <span class="stw-map-legend__dot stw-map-legend__dot--place"></span>
+          <span>Places</span>
+        </div>
+        <div class="stw-map-legend__item">
+          <span class="stw-map-legend__dot stw-map-legend__dot--tradition"></span>
+          <span>Traditions</span>
+        </div>
+        <div class="stw-map-legend__item">
+          <span class="stw-map-legend__dot stw-map-legend__dot--maker"></span>
+          <span>Makers</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
-  <section class="stw-section">
-    <img src="images/simetrik dal.png" alt="" class="stw-decor" style="top: 25%; left: 2%;">
-    <div class="container container--narrow">
-      <h2 class="text-center">how it works</h2>
-      <p class="text-center stw-prose" style="max-width: 600px; margin: 0 auto;">
-        There are two ways to use Spot the Wine.
+  <!-- Categories -->
+  <section class="stw-categories">
+    <div class="container">
+      <h2 class="text-center">what counts as a spot</h2>
+
+      <div class="stw-categories__grid">
+        <div class="stw-category">
+          <div class="stw-category__name">traces</div>
+          <p class="stw-category__desc">Architectural details, carvings, inscriptions, sculptures, murals, vessels — visual marks left by wine culture.</p>
+        </div>
+        <div class="stw-category">
+          <div class="stw-category__name">places</div>
+          <p class="stw-category__desc">Historic cellars, wine museums, heritage buildings, village squares shaped by centuries of viticulture.</p>
+        </div>
+        <div class="stw-category">
+          <div class="stw-category__name">traditions</div>
+          <p class="stw-category__desc">Harvest festivals, processions, wine walks, rituals and practices still alive today.</p>
+        </div>
+        <div class="stw-category">
+          <div class="stw-category__name">makers</div>
+          <p class="stw-category__desc">Artists and craftspeople whose work carries wine culture into the present — ceramicists, sculptors, painters, coopers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- For Makers -->
+  <section class="stw-makers">
+    <div class="container">
+      <h2>for makers</h2>
+      <p class="stw-makers__text">
+        Are you an artist or craftsperson whose work connects with wine culture? A sculptor, ceramicist, painter, textile artist, or other maker? I'm documenting the people who keep this tradition alive — and I'd like to include you.
       </p>
-
-      <div class="stw-how">
-        <div class="stw-how__layout">
-          <div class="stw-how__modes">
-            <div class="stw-how__mode">
-              <div class="stw-how__mode-title">exploration</div>
-              <p>
-                You are planning a visit, or already on the ground, and you want to see what others have found. You open the map, browse by region or category, and let the traces guide your route. Each spot is an invitation to look closer at something you might otherwise have walked past.
-              </p>
-            </div>
-
-            <div class="stw-how__mode">
-              <div class="stw-how__mode-title">discovery</div>
-              <p>
-                You are visiting a wine region — walking through a village, browsing a market, exploring a cellar — and something catches your eye. You open the app, take a photograph, tag the category, and pin it to the map. You have just added to a collective archive that did not exist before.
-              </p>
-            </div>
-          </div>
-
-          <div class="stw-how__mockup">
-            <img src="images/stw-mockup-modes.png" alt="Choose your mode">
-          </div>
-        </div>
-      </div>
-
-      <div class="stw-mockup-pair" style="max-width: 100%; margin: var(--space-xl) 0;">
-        <img src="images/stw-mockup-4.png" alt="Explore the map" class="stw-inline-mockup stw-enlargeable">
-        <img src="images/stw-mockup-5.png" alt="Choose a category" class="stw-inline-mockup stw-enlargeable">
-      </div>
-
-      <div class="stw-prose" style="max-width: 600px; margin: var(--space-xl) auto 0;">
-        <p>What counts as a spot? It might be a place: a historic cellar, a wine museum, a vineyard, a village square, a building shaped by wine. It might be a trace: an architectural detail, an old inscription, a mythological figure carved in stone, a vineyard motif, a vessel that tells a story about wine. It might be a tradition: a harvest festival, a procession, an agricultural practice, or a ritual still in motion. And it might be a maker: a ceramicist, painter, cooper or other craftsperson whose work connects with the culture of wine today.</p>
-
-        <p>The categories are not rigid boundaries. They simply help organise the different ways wine culture reveals itself. A single discovery might belong to more than one.</p>
-
-        <p>To encourage participation, the platform adds a light layer of gamification. Discoveries earn points. First to document a spot, or bringing attention to an underrepresented category, earns more. Contributors might also unlock new discoveries, routes or stories as they explore.</p>
-
-        <div class="stw-mockup-pair" style="max-width: 100%; margin: var(--space-lg) 0;">
-          <img src="images/stw-mockup-6.png" alt="Take a photo" class="stw-inline-mockup">
-          <img src="images/stw-mockup-7.png" alt="Earn points" class="stw-inline-mockup stw-enlargeable">
-          <img src="images/stw-mockup-8.png" alt="New discovery" class="stw-inline-mockup">
-        </div>
-
-        <p>The goal is not competition. It is contribution. Spot the Wine is for people with curiosity and a desire to share something worth seeing. It rewards attention, not speed.</p>
-      </div>
+      <a href="mailto:hello@runicgrapes.com?subject=Spot the Wine — Maker" class="stw-makers__cta">Get in touch</a>
     </div>
   </section>
 
-  <!-- What This Does -->
-  <section class="stw-section section--cream">
-    <img src="images/yaprak ve uzum.png" alt="" class="stw-decor" style="bottom: 10%; left: 3%;">
-    <div class="container container--text">
-      <h2>what this does</h2>
-      <div class="stw-prose">
-        <p>Spot the Wine is not about creating more attractions. It is about helping people notice what is already there — and creating value from what they find.</p>
-
-        <p>Wine has left countless traces across Europe's landscapes and cultures, but many remain unnoticed by visitors. Spot the Wine brings these fragments of visual and material culture into view and gives them context, connecting a carved grapevine, a historic object, an artwork or a local tradition to the larger story of wine.</p>
-
-        <p>Every discovery adds to a growing, crowdsourced record of wine culture. Instead of building a fixed catalogue from the top down, Spot the Wine allows the people who experience wine regions to contribute to documenting them. The archive keeps growing, changing, and reflecting both heritage and contemporary culture.</p>
-
-        <figure style="max-width: 900px; margin: var(--space-xl) auto; text-align: center;">
-          <img src="images/collage-makers.png" alt="Visual collage showing the Makers category: Mine Burçkin at work, her wine-themed textiles, and discovering nearby makers like Arthur Goldgräbe" style="width: 100%; display: block;">
-          <figcaption style="font-size: var(--text-sm); color: var(--color-navy); opacity: 0.8; margin-top: var(--space-sm); font-style: italic;">Discover the artists and craftspeople — we call them makers — who carry a long tradition into the present, weaving wine into their work in countless ways.</figcaption>
-        </figure>
-
-        <p>The cultural story of wine does not belong only to the past. Artists, craftspeople and other local creators continue to interpret and shape it today. Spot the Wine makes these people and their work part of the wine tourism experience, helping visitors discover the creative communities behind the places they visit.</p>
-
-        <p>By making cultural discoveries visible and rewarding destinations that contribute to them, Spot the Wine creates an incentive to invest in the cultural layer of a wine region. A winery that preserves a historic wine press, collaborates with an artist or supports a local cultural initiative can become part of the story visitors come to discover.</p>
-
-        <p class="stw-emphasis">In this way, Spot the Wine turns attention into participation, participation into documentation, and documentation into a richer experience of wine regions.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- The Pilot -->
-  <section class="stw-section">
-    <img src="images/asimetrik dal.png" alt="" class="stw-decor" style="top: 60%; right: 3%;">
-    <div class="container container--text">
-      <h2>the pilot</h2>
-      <div class="stw-prose">
-        <p>I grew up in Anatolia, where vines have always been part of the landscape — though rarely for wine. I never thought much about them.</p>
-
-        <p>When I moved to Baden, that changed. I began travelling to wine regions across Europe, and in each one I started noticing how wine culture expressed itself: in architecture, imagery, festivals, craftsmanship and everyday life. I eventually began looking more carefully at my own region and found that Baden had its own rich collection of traces — many of them easy to miss unless you know to look.</p>
-
-        <p>This makes Baden a useful place to begin testing Spot the Wine.</p>
-
-        <figure style="max-width: 900px; margin: var(--space-xl) auto; text-align: center;">
-          <img src="images/baden-pilot.png" alt="Baden pilot region map showing makers, places, traditions, and traces across the wine region" style="width: 100%; display: block;">
-          <figcaption style="font-size: var(--text-sm); color: var(--color-navy); opacity: 0.8; margin-top: var(--space-sm); font-style: italic;">A small selection of what can be spotted in Baden — so much more waiting to be discovered.</figcaption>
-        </figure>
-
-        <p>The aim would not be to create a comprehensive archive of Baden, but to build a small, representative proof of concept: a first collection of cultural traces that demonstrates what becomes visible when we look beyond wineries and tasting rooms. Existing knowledge from wine and tourism organisations, cultural institutions, local makers and communities could help identify places and stories that deserve to be seen.</p>
-
-        <p>The pilot would also be an opportunity to test the model itself. What do people choose to spot? What makes them stop and look? Which categories emerge naturally? Do discoveries encourage visitors to explore places, people and stories they might otherwise have missed? And what would make people want to contribute their own discoveries?</p>
-
-        <p>These lessons would shape the platform before it moves beyond its first region.</p>
-
-        <p>Baden is therefore not the destination of the project. It is the testing ground — a place to learn how a simple idea can become a useful layer of wine tourism.</p>
-
-        <p class="stw-emphasis">If the model works there, it can travel.</p>
+  <!-- The Story -->
+  <section class="stw-story">
+    <div class="container">
+      <h2 class="text-center">the story</h2>
+      <div class="stw-story__content">
+        <p>I'm an art historian who fell in love with wine. As I travelled through wine regions — from Bordeaux to Kefalonia, Marsala to Bilbao — I started noticing how wine culture expressed itself beyond the glass: in carved doorways, weathered sculptures, the work of local craftspeople.</p>
+        <p>I began photographing what I found. A grape motif above a tavern door. A Bacchus mask on a fountain. A harvest scene painted on a village wall. Each discovery revealed another layer of a region's character.</p>
+        <p class="stw-story__emphasis">Spotting the wine became my ritual. This project is an invitation to look closer — and to build a record of what we find.</p>
       </div>
     </div>
   </section>
@@ -715,53 +444,110 @@
           </a>
         </div>
       </div>
-      <p class="footer__copy">© 2026 Runic Grapes. All rights reserved.</p>
+      <p class="footer__copy">&copy; 2026 Runic Grapes. All rights reserved.</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
 
-  <!-- Lightbox -->
-  <div class="stw-lightbox" id="stwLightbox">
-    <span class="stw-lightbox__close">&times;</span>
-    <img src="" alt="Enlarged view" id="stwLightboxImg">
-  </div>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
+  <!-- Map Script -->
   <script>
     (function() {
-      const lightbox = document.getElementById('stwLightbox');
-      const lightboxImg = document.getElementById('stwLightboxImg');
-      const closeBtn = lightbox.querySelector('.stw-lightbox__close');
+      // Category colors
+      const categoryColors = {
+        trace: '#891e19',
+        place: '#5f8415',
+        tradition: '#ffb422',
+        maker: '#2b3249'
+      };
 
-      // Add enlargeable class to trace grid images
-      document.querySelectorAll('.stw-traces-grid img').forEach(img => {
-        img.classList.add('stw-enlargeable');
-      });
-
-      // Click to open
-      document.querySelectorAll('.stw-enlargeable').forEach(img => {
-        img.addEventListener('click', function() {
-          lightboxImg.src = this.src;
-          lightbox.classList.add('active');
-          document.body.style.overflow = 'hidden';
+      // Create custom marker icon
+      function createMarkerIcon(category) {
+        return L.divIcon({
+          className: 'stw-marker',
+          html: `<div style="
+            width: 24px;
+            height: 24px;
+            background: ${categoryColors[category] || '#891e19'};
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+          "></div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+          popupAnchor: [0, -12]
         });
-      });
+      }
 
-      // Click to close
-      lightbox.addEventListener('click', function() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      });
+      // Create popup content
+      function createPopupContent(spot) {
+        let html = '<div class="stw-popup">';
 
-      // Escape key to close
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-          lightbox.classList.remove('active');
-          document.body.style.overflow = '';
+        if (spot.image) {
+          html += `<img src="${spot.image}" alt="${spot.title}" class="stw-popup__image">`;
         }
-      });
+
+        html += `<h3 class="stw-popup__title">${spot.title}</h3>`;
+        html += `<p class="stw-popup__location">${spot.location}</p>`;
+
+        if (spot.description) {
+          html += `<p class="stw-popup__desc">${spot.description}</p>`;
+        }
+
+        html += `<span class="stw-popup__category stw-popup__category--${spot.category}">${spot.category}</span>`;
+        html += '</div>';
+
+        return html;
+      }
+
+      // Initialize map
+      const map = L.map('stw-map').setView([48.5, 8.5], 5);
+
+      // Add tile layer (OpenStreetMap)
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+      }).addTo(map);
+
+      // Load spots from JSON
+      fetch('data/spots.json')
+        .then(response => response.json())
+        .then(data => {
+          const spots = data.spots;
+
+          // Update count
+          document.getElementById('spot-count').textContent = spots.length;
+
+          // Create markers
+          const markers = [];
+          spots.forEach(spot => {
+            if (spot.coordinates && spot.coordinates.length === 2) {
+              const marker = L.marker(spot.coordinates, {
+                icon: createMarkerIcon(spot.category)
+              });
+
+              marker.bindPopup(createPopupContent(spot), {
+                maxWidth: 300
+              });
+
+              marker.addTo(map);
+              markers.push(marker);
+            }
+          });
+
+          // Fit map to markers if we have any
+          if (markers.length > 0) {
+            const group = L.featureGroup(markers);
+            map.fitBounds(group.getBounds().pad(0.1));
+          }
+        })
+        .catch(error => {
+          console.error('Error loading spots:', error);
+        });
     })();
   </script>
 </body>
 </html>
-<!-- deployed Mon, Aug 17, 2026  4:05:36 PM -->
