@@ -108,6 +108,20 @@
       gap: var(--space-xs);
       font-size: var(--text-sm);
       color: var(--color-navy);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: background 0.2s ease, opacity 0.2s ease;
+      opacity: 0.6;
+    }
+
+    .stw-map-legend__item:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    .stw-map-legend__item--active {
+      opacity: 1;
+      background: rgba(0,0,0,0.08);
     }
 
     .stw-map-legend__dot {
@@ -116,6 +130,7 @@
       border-radius: 50%;
     }
 
+    .stw-map-legend__dot--all { background: linear-gradient(135deg, #891e19 25%, #5f8415 25%, #5f8415 50%, #ffb422 50%, #ffb422 75%, #2b3249 75%); }
     .stw-map-legend__dot--trace { background: #891e19; }
     .stw-map-legend__dot--place { background: #5f8415; }
     .stw-map-legend__dot--tradition { background: #ffb422; }
@@ -284,6 +299,11 @@
     .leaflet-popup-content {
       margin: 12px;
     }
+
+    /* Footer link fix */
+    .footer__nav a {
+      color: white;
+    }
   </style>
 </head>
 <body>
@@ -319,7 +339,8 @@
     <div class="container">
       <h1>spot the wine</h1>
       <p class="stw-hero__tagline">
-        Mapping wine's visual heritage across the world. An open archive of traces, places, traditions, and makers.
+        A growing archive of wine and vine culture.<br>
+        Tracing heritage, traditions, and the creators of today.
       </p>
     </div>
   </section>
@@ -328,41 +349,9 @@
   <section class="stw-section">
     <div class="container">
       <div class="stw-intro">
-        <p>Wine leaves traces wherever it takes root. Carved doorways, weathered sculptures, harvest murals, the work of local makers. These traces surround us in every wine region but often go unnoticed.</p>
-        <p class="stw-intro__aim">The aim is simple: make wine's visual heritage visible and accessible to everyone.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Map -->
-  <section class="stw-map-section">
-    <div class="container">
-      <div class="stw-map-section__header">
-        <h2>explore the map</h2>
-        <p class="stw-map-section__count"><span id="spot-count">0</span> spots documented</p>
-      </div>
-
-      <div class="stw-map-container">
-        <div id="stw-map"></div>
-      </div>
-
-      <div class="stw-map-legend">
-        <div class="stw-map-legend__item">
-          <span class="stw-map-legend__dot stw-map-legend__dot--trace"></span>
-          <span>Traces</span>
-        </div>
-        <div class="stw-map-legend__item">
-          <span class="stw-map-legend__dot stw-map-legend__dot--place"></span>
-          <span>Places</span>
-        </div>
-        <div class="stw-map-legend__item">
-          <span class="stw-map-legend__dot stw-map-legend__dot--tradition"></span>
-          <span>Traditions</span>
-        </div>
-        <div class="stw-map-legend__item">
-          <span class="stw-map-legend__dot stw-map-legend__dot--maker"></span>
-          <span>Makers</span>
-        </div>
+        <p>Wine leaves traces wherever it takes root. It becomes part of rituals, celebrations and everyday life. The culture shapes the wine; the wine, in turn, shapes the culture. Yet many of these traces go unnoticed.</p>
+        <p>They can be found throughout a region: in its traditions and festivals, in an architectural detail or a museum collection, in a public square marked by a sculpture or an old wine press. They also appear in the hands of artists and craftspeople, who give wine culture new forms.</p>
+        <p class="stw-intro__aim"><span class="brand-name">spot the wine</span> brings these traces into view through an interactive map, making the cultural presence of wine visible and accessible to everyone.</p>
       </div>
     </div>
   </section>
@@ -393,6 +382,43 @@
     </div>
   </section>
 
+  <!-- Map -->
+  <section class="stw-map-section">
+    <div class="container">
+      <div class="stw-map-section__header">
+        <h2>explore the map</h2>
+        <p class="stw-map-section__count"><span id="spot-count">0</span> spots documented</p>
+      </div>
+
+      <div class="stw-map-container">
+        <div id="stw-map"></div>
+      </div>
+
+      <div class="stw-map-legend">
+        <div class="stw-map-legend__item stw-map-legend__item--active" data-category="all">
+          <span class="stw-map-legend__dot stw-map-legend__dot--all"></span>
+          <span>All</span>
+        </div>
+        <div class="stw-map-legend__item" data-category="trace">
+          <span class="stw-map-legend__dot stw-map-legend__dot--trace"></span>
+          <span>Traces</span>
+        </div>
+        <div class="stw-map-legend__item" data-category="place">
+          <span class="stw-map-legend__dot stw-map-legend__dot--place"></span>
+          <span>Places</span>
+        </div>
+        <div class="stw-map-legend__item" data-category="tradition">
+          <span class="stw-map-legend__dot stw-map-legend__dot--tradition"></span>
+          <span>Traditions</span>
+        </div>
+        <div class="stw-map-legend__item" data-category="maker">
+          <span class="stw-map-legend__dot stw-map-legend__dot--maker"></span>
+          <span>Makers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- For Makers -->
   <section class="stw-makers">
     <div class="container">
@@ -401,18 +427,6 @@
         Are you an artist or craftsperson whose work connects with wine culture? A sculptor, ceramicist, painter, textile artist, or other maker? I'm documenting the people who keep this tradition alive — and I'd like to include you.
       </p>
       <a href="mailto:hello@runicgrapes.com?subject=Spot the Wine — Maker" class="stw-makers__cta">Get in touch</a>
-    </div>
-  </section>
-
-  <!-- The Story -->
-  <section class="stw-story">
-    <div class="container">
-      <h2 class="text-center">the story</h2>
-      <div class="stw-story__content">
-        <p>I'm an art historian who fell in love with wine. As I travelled through wine regions — from Bordeaux to Kefalonia, Marsala to Bilbao — I started noticing how wine culture expressed itself beyond the glass: in carved doorways, weathered sculptures, the work of local craftspeople.</p>
-        <p>I began photographing what I found. A grape motif above a tavern door. A Bacchus mask on a fountain. A harvest scene painted on a village wall. Each discovery revealed another layer of a region's character.</p>
-        <p class="stw-story__emphasis">Spotting the wine became my ritual. This project is an invitation to look closer — and to build a record of what we find.</p>
-      </div>
     </div>
   </section>
 
@@ -512,6 +526,15 @@
         maxZoom: 18
       }).addTo(map);
 
+      // Store markers by category
+      const markersByCategory = {
+        trace: [],
+        place: [],
+        tradition: [],
+        maker: []
+      };
+      let allMarkers = [];
+
       // Load spots from JSON
       fetch('data/spots.json')
         .then(response => response.json())
@@ -522,7 +545,6 @@
           document.getElementById('spot-count').textContent = spots.length;
 
           // Create markers
-          const markers = [];
           spots.forEach(spot => {
             if (spot.coordinates && spot.coordinates.length === 2) {
               const marker = L.marker(spot.coordinates, {
@@ -534,15 +556,45 @@
               });
 
               marker.addTo(map);
-              markers.push(marker);
+              marker.category = spot.category;
+              allMarkers.push(marker);
+
+              if (markersByCategory[spot.category]) {
+                markersByCategory[spot.category].push(marker);
+              }
             }
           });
 
           // Fit map to markers if we have any
-          if (markers.length > 0) {
-            const group = L.featureGroup(markers);
+          if (allMarkers.length > 0) {
+            const group = L.featureGroup(allMarkers);
             map.fitBounds(group.getBounds().pad(0.1));
           }
+
+          // Set up legend filtering
+          const legendItems = document.querySelectorAll('.stw-map-legend__item');
+
+          legendItems.forEach(item => {
+            item.addEventListener('click', function() {
+              const category = this.dataset.category;
+
+              // Update active state
+              legendItems.forEach(el => el.classList.remove('stw-map-legend__item--active'));
+              this.classList.add('stw-map-legend__item--active');
+
+              // Filter markers
+              if (category === 'all') {
+                // Show all markers
+                allMarkers.forEach(marker => marker.addTo(map));
+                document.getElementById('spot-count').textContent = allMarkers.length;
+              } else {
+                // Hide all, show selected category
+                allMarkers.forEach(marker => map.removeLayer(marker));
+                markersByCategory[category].forEach(marker => marker.addTo(map));
+                document.getElementById('spot-count').textContent = markersByCategory[category].length;
+              }
+            });
+          });
         })
         .catch(error => {
           console.error('Error loading spots:', error);
