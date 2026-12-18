@@ -196,6 +196,20 @@
       "images": ["images/stw-finds/akhisar-putti-fountain.jpg"],
       "maker": null,
       "year": null
+    },
+    {
+      "id": 16,
+      "title": "Della Robbia Column",
+      "location": "Azkuna Zentroa, Bilbao, Spain",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Column #10 of 43 unique pillars designed by Lorenzo Baraldi for Philippe Starck's renovation. Glazed terracotta in Della Robbia style featuring grape garlands. The building, formerly Alhóndiga, was a wine warehouse before becoming a cultural center in 2010.",
+      "coordinates": [43.2614, -2.9349],
+      "images": ["images/stw-finds/bilbao-della-robbia-column.png"],
+      "maker": "Ceramica D'arte La Torre",
+      "makerUrl": null,
+      "year": 2010,
+      "url": "https://www.azkunazentroa.eus/en/the-building/"
     }
   ]
 }
