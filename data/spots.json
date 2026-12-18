@@ -255,6 +255,23 @@
       "makerUrl": null,
       "year": 1998,
       "url": "https://www.waymarking.com/waymarks/WMVWA4_LOurs_au_Raisin_Andlau_Alsace_France"
+    },
+    {
+      "id": 20,
+      "title": "Parco Archeologico Lilibeo",
+      "location": "Marsala, Sicily, Italy",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Ancient Carthaginian city of Lilibeo (4th century BC). Wine-related artifacts include painted altars and amphorae. The museum is housed in Baglio Anselmi, a 19th-century Marsala wine factory.",
+      "coordinates": [37.801189, 12.427099],
+      "images": [
+        "images/stw-finds/marsala-lilibeo-altar.jpg",
+        "images/stw-finds/marsala-lilibeo-amphorae.jpg",
+        "images/stw-finds/marsala-lilibeo-architectural.jpg"
+      ],
+      "maker": null,
+      "year": null,
+      "url": "https://www.marsalavacanze.it/en/what-to-see-marsala/lilibeo-archaeological-park"
     }
   ]
 }
