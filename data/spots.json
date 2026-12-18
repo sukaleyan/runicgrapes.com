@@ -210,6 +210,20 @@
       "makerUrl": null,
       "year": 2010,
       "url": "https://www.azkunazentroa.eus/en/the-building/"
+    },
+    {
+      "id": 17,
+      "title": "Colonne de la Vigne et du Vin",
+      "location": "Place de la Victoire, Bordeaux, France",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Twisted column in red Languedoc marble with bronzes depicting wine culture from Dionysus to modern day. Accompanied by two bronze turtles with grapes in their beaks and Bordeaux appellations engraved on their shells. First Bordeaux monument dedicated to vine and wine.",
+      "coordinates": [44.830852022833355, -0.5726563473812932],
+      "images": ["images/stw-finds/bordeaux-colonne-vigne-vin.jpg"],
+      "maker": "Ivan Theimer",
+      "makerUrl": null,
+      "year": 2005,
+      "url": null
     }
   ]
 }
