@@ -26,6 +26,54 @@
       ],
       "maker": null,
       "year": null
+    },
+    {
+      "id": 3,
+      "title": "Winzer Sculpture",
+      "location": "Heidelsheim, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Red sandstone sculpture of a winegrower pouring grapes into a wine press. Carved from a 2-meter tall, 4-ton sandstone block. Community participation project at Rebstöckleplatz.",
+      "coordinates": [49.10257, 8.64182],
+      "images": ["images/stw-finds/heidelsheim-winzer-sculpture.jpg"],
+      "maker": "Sonja Stadelwieser-Spiegel",
+      "year": null
+    },
+    {
+      "id": 4,
+      "title": "Georg Goll Doorway",
+      "location": "Heidelsheim, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Arched passage with painted grape vines. Inscription: 'Georg Goll hat das Haus Anno 1890 gebaut / Gottes Schutz seis anvertraut.'",
+      "coordinates": [49.09984, 8.64352],
+      "images": ["images/stw-finds/heidelsheim-goll-doorway.jpg"],
+      "maker": null,
+      "year": 1890
+    },
+    {
+      "id": 5,
+      "title": "Wrought Iron Sign",
+      "location": "Heidelsheim, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Ornate wrought ironwork bracket with golden figure, vine scrolls, and grape clusters.",
+      "coordinates": [49.10133, 8.64383],
+      "images": ["images/stw-finds/heidelsheim-wrought-iron-sign.jpg"],
+      "maker": null,
+      "year": null
+    },
+    {
+      "id": 6,
+      "title": "Heidelsheimer Weinwanderung",
+      "location": "Heidelsheim, Baden",
+      "categories": ["tradition"],
+      "type": "symbolic",
+      "description": "Annual wine walk along a 1.5 km route through the Altenberg with 5 tasting stations. Running since 2017, held every September.",
+      "coordinates": [49.1015, 8.6420],
+      "images": [],
+      "maker": null,
+      "year": null
     }
   ]
 }
