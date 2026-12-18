@@ -166,6 +166,24 @@
       "maker": null,
       "year": null,
       "url": "https://www.weingarten-baden.de/"
+    },
+    {
+      "id": 14,
+      "title": "Triton Window",
+      "location": "Pena Palace, Sintra, Portugal",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Monumental gateway designed by Baron Wilhelm Ludwig von Eschwege (1842–1854). The half-man, half-fish Triton crouches on a neo-Gothic arch decorated with coral and shells. From his head grows a tree, and stone grapevines spread over the bay window he carries — the sea below, the land above. UNESCO World Heritage Site.",
+      "coordinates": [38.787595493546675, -9.390393520235357],
+      "images": [
+        "images/stw-finds/sintra-triton-window-1.jpg",
+        "images/stw-finds/sintra-triton-window-2.jpg",
+        "images/stw-finds/sintra-triton-window-3.jpg"
+      ],
+      "maker": "Wilhelm Ludwig von Eschwege",
+      "makerUrl": null,
+      "year": 1854,
+      "url": "https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/points-of-interest/triton-s-terrace/"
     }
   ]
 }
