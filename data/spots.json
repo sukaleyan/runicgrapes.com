@@ -224,6 +224,23 @@
       "makerUrl": null,
       "year": 2005,
       "url": "https://www.bordeaux-tourisme.com/patrimoine-culturel/place-victoire.html"
+    },
+    {
+      "id": 18,
+      "title": "Sagrada Família Grape Carvings",
+      "location": "Barcelona, Spain",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Grape clusters and vines carved throughout Gaudí's basilica, symbolizing the Eucharist. Found on the Nativity Façade (Portal of Charity), the interior baldachin canopy, the Glory Façade column (Tree of Life), and spire mosaics. Under construction since 1882. UNESCO World Heritage Site.",
+      "coordinates": [41.4036, 2.1744],
+      "images": [
+        "images/stw-finds/barcelona-sagrada-familia-1.jpg",
+        "images/stw-finds/barcelona-sagrada-familia-2.jpg"
+      ],
+      "maker": "Antoni Gaudí",
+      "makerUrl": null,
+      "year": 1882,
+      "url": "https://sagradafamilia.org/"
     }
   ]
 }
