@@ -146,6 +146,7 @@
       width: 100%;
       height: 150px;
       object-fit: cover;
+      object-position: center;
       border-radius: 4px;
       margin-bottom: 8px;
     }
@@ -180,6 +181,7 @@
       padding: 2px 8px;
       border-radius: 10px;
       margin-top: 8px;
+      margin-bottom: 4px;
     }
 
     .stw-popup__category--trace { background: #891e19; color: white; }
@@ -303,6 +305,139 @@
     /* Footer link fix */
     .footer__nav a {
       color: white;
+    }
+
+    /* Lightbox */
+    .stw-lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 10000;
+      cursor: pointer;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stw-lightbox--open {
+      display: flex;
+    }
+
+    .stw-lightbox__img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .stw-lightbox__close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .stw-lightbox__close:hover {
+      opacity: 1;
+    }
+
+    /* Popup image grid */
+    .stw-popup__images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stw-popup__images--single {
+      grid-template-columns: 1fr;
+    }
+
+    .stw-popup__image {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .stw-popup__images--single .stw-popup__image {
+      height: 150px;
+    }
+
+    .stw-popup__image:hover {
+      opacity: 0.85;
+    }
+
+    /* Lightbox navigation */
+    .stw-lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      font-size: 24px;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.2s;
+      display: none;
+    }
+
+    .stw-lightbox__nav:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .stw-lightbox__nav--prev { left: 20px; }
+    .stw-lightbox__nav--next { right: 20px; }
+
+    .stw-lightbox--gallery .stw-lightbox__nav {
+      display: block;
+    }
+
+    .stw-lightbox__counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 14px;
+      opacity: 0.8;
+      display: none;
+    }
+
+    .stw-lightbox--gallery .stw-lightbox__counter {
+      display: block;
+    }
+
+    /* Multiple category tags */
+    .stw-popup__categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* Symbolic spot indicator */
+    .stw-popup__type {
+      font-size: 10px;
+      color: var(--color-navy);
+      opacity: 0.6;
+      font-style: italic;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -462,6 +597,15 @@
     </div>
   </footer>
 
+  <!-- Lightbox with Gallery Navigation -->
+  <div class="stw-lightbox" id="stw-lightbox">
+    <span class="stw-lightbox__close">&times;</span>
+    <button class="stw-lightbox__nav stw-lightbox__nav--prev" id="lightbox-prev">&lt;</button>
+    <img class="stw-lightbox__img" id="stw-lightbox-img" src="" alt="">
+    <button class="stw-lightbox__nav stw-lightbox__nav--next" id="lightbox-next">&gt;</button>
+    <div class="stw-lightbox__counter" id="lightbox-counter"></div>
+  </div>
+
   <script src="js/main.js"></script>
 
   <!-- Leaflet JS -->
@@ -478,30 +622,58 @@
         maker: '#2b3249'
       };
 
-      // Create custom marker icon
-      function createMarkerIcon(category) {
+      // Create custom marker icon (supports multiple categories and symbolic type)
+      function createMarkerIcon(categories, type) {
+        const isSymbolic = type === 'symbolic';
+        const size = 24;
+        const borderWidth = 3;
+
+        let background;
+        if (categories.length === 1) {
+          background = categoryColors[categories[0]] || '#891e19';
+        } else {
+          // Create gradient for multiple categories
+          const stops = categories.map((cat, i) => {
+            const color = categoryColors[cat] || '#891e19';
+            const start = (i / categories.length) * 100;
+            const end = ((i + 1) / categories.length) * 100;
+            return `${color} ${start}%, ${color} ${end}%`;
+          }).join(', ');
+          background = `linear-gradient(135deg, ${stops})`;
+        }
+
+        // Symbolic spots have hollow/outlined style
+        const style = isSymbolic
+          ? `width: ${size}px; height: ${size}px; background: white; border: 3px solid ${categoryColors[categories[0]] || '#891e19'}; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3);`
+          : `width: ${size}px; height: ${size}px; background: ${background}; border: ${borderWidth}px solid white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3);`;
+
         return L.divIcon({
           className: 'stw-marker',
-          html: `<div style="
-            width: 24px;
-            height: 24px;
-            background: ${categoryColors[category] || '#891e19'};
-            border: 3px solid white;
-            border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-          "></div>`,
-          iconSize: [24, 24],
-          iconAnchor: [12, 12],
-          popupAnchor: [0, -12]
+          html: `<div style="${style}"></div>`,
+          iconSize: [size, size],
+          iconAnchor: [size/2, size/2],
+          popupAnchor: [0, -size/2]
         });
       }
+
+      // Gallery state
+      let galleryImages = [];
+      let galleryIndex = 0;
+      let galleryTitle = '';
 
       // Create popup content
       function createPopupContent(spot) {
         let html = '<div class="stw-popup">';
 
-        if (spot.image) {
-          html += `<img src="${spot.image}" alt="${spot.title}" class="stw-popup__image">`;
+        // Images grid
+        if (spot.images && spot.images.length > 0) {
+          const gridClass = spot.images.length === 1 ? 'stw-popup__images stw-popup__images--single' : 'stw-popup__images';
+          html += `<div class="${gridClass}">`;
+          spot.images.forEach((img, index) => {
+            const imagesJson = JSON.stringify(spot.images).replace(/"/g, '&quot;');
+            html += `<img src="${img}" alt="${spot.title}" class="stw-popup__image" onclick="openGallery(${index}, ${imagesJson}, '${spot.title.replace(/'/g, "\\'")}')">`;
+          });
+          html += '</div>';
         }
 
         html += `<h3 class="stw-popup__title">${spot.title}</h3>`;
@@ -511,14 +683,86 @@
           html += `<p class="stw-popup__desc">${spot.description}</p>`;
         }
 
-        html += `<span class="stw-popup__category stw-popup__category--${spot.category}">${spot.category}</span>`;
+        // Multiple category tags
+        html += '<div class="stw-popup__categories">';
+        spot.categories.forEach(cat => {
+          html += `<span class="stw-popup__category stw-popup__category--${cat}">${cat}</span>`;
+        });
         html += '</div>';
 
+        // Symbolic indicator
+        if (spot.type === 'symbolic') {
+          html += '<p class="stw-popup__type">Settlement heritage — not a physical location</p>';
+        }
+
+        html += '</div>';
         return html;
       }
 
-      // Initialize map
-      const map = L.map('stw-map').setView([48.5, 8.5], 5);
+      // Gallery lightbox functions
+      window.openGallery = function(index, images, title) {
+        galleryImages = images;
+        galleryIndex = index;
+        galleryTitle = title;
+        showGalleryImage();
+
+        const lightbox = document.getElementById('stw-lightbox');
+        lightbox.classList.add('stw-lightbox--open');
+        if (images.length > 1) {
+          lightbox.classList.add('stw-lightbox--gallery');
+        }
+        document.body.style.overflow = 'hidden';
+      };
+
+      function showGalleryImage() {
+        const img = document.getElementById('stw-lightbox-img');
+        const counter = document.getElementById('lightbox-counter');
+        img.src = galleryImages[galleryIndex];
+        img.alt = galleryTitle;
+        counter.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+      }
+
+      function nextImage() {
+        galleryIndex = (galleryIndex + 1) % galleryImages.length;
+        showGalleryImage();
+      }
+
+      function prevImage() {
+        galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
+        showGalleryImage();
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById('stw-lightbox');
+        lightbox.classList.remove('stw-lightbox--open');
+        lightbox.classList.remove('stw-lightbox--gallery');
+        document.body.style.overflow = '';
+        galleryImages = [];
+        galleryIndex = 0;
+      }
+
+      // Lightbox event listeners
+      document.getElementById('stw-lightbox').addEventListener('click', function(e) {
+        if (e.target === this || e.target.classList.contains('stw-lightbox__close')) {
+          closeLightbox();
+        }
+      });
+      document.getElementById('lightbox-prev').addEventListener('click', function(e) {
+        e.stopPropagation();
+        prevImage();
+      });
+      document.getElementById('lightbox-next').addEventListener('click', function(e) {
+        e.stopPropagation();
+        nextImage();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight' && galleryImages.length > 1) nextImage();
+        if (e.key === 'ArrowLeft' && galleryImages.length > 1) prevImage();
+      });
+
+      // Initialize map centered on Kraichgau region
+      const map = L.map('stw-map').setView([49.08, 8.55], 13);
 
       // Add tile layer (OpenStreetMap)
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -526,7 +770,7 @@
         maxZoom: 18
       }).addTo(map);
 
-      // Store markers by category
+      // Store markers by category (a marker can belong to multiple categories)
       const markersByCategory = {
         trace: [],
         place: [],
@@ -548,27 +792,30 @@
           spots.forEach(spot => {
             if (spot.coordinates && spot.coordinates.length === 2) {
               const marker = L.marker(spot.coordinates, {
-                icon: createMarkerIcon(spot.category)
+                icon: createMarkerIcon(spot.categories, spot.type)
               });
 
               marker.bindPopup(createPopupContent(spot), {
-                maxWidth: 300
+                maxWidth: 320
               });
 
               marker.addTo(map);
-              marker.category = spot.category;
+              marker.categories = spot.categories; // Store as array
               allMarkers.push(marker);
 
-              if (markersByCategory[spot.category]) {
-                markersByCategory[spot.category].push(marker);
-              }
+              // Add marker to each of its categories
+              spot.categories.forEach(cat => {
+                if (markersByCategory[cat]) {
+                  markersByCategory[cat].push(marker);
+                }
+              });
             }
           });
 
           // Fit map to markers if we have any
           if (allMarkers.length > 0) {
             const group = L.featureGroup(allMarkers);
-            map.fitBounds(group.getBounds().pad(0.1));
+            map.fitBounds(group.getBounds().pad(0.2));
           }
 
           // Set up legend filtering
@@ -588,10 +835,11 @@
                 allMarkers.forEach(marker => marker.addTo(map));
                 document.getElementById('spot-count').textContent = allMarkers.length;
               } else {
-                // Hide all, show selected category
+                // Hide all, then show markers that have this category
                 allMarkers.forEach(marker => map.removeLayer(marker));
-                markersByCategory[category].forEach(marker => marker.addTo(map));
-                document.getElementById('spot-count').textContent = markersByCategory[category].length;
+                const matchingMarkers = allMarkers.filter(m => m.categories.includes(category));
+                matchingMarkers.forEach(marker => marker.addTo(map));
+                document.getElementById('spot-count').textContent = matchingMarkers.length;
               }
             });
           });
