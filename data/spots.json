@@ -140,6 +140,32 @@
       "images": ["images/stw-finds/weingarten-grape-fountain.jpg"],
       "maker": null,
       "year": null
+    },
+    {
+      "id": 12,
+      "title": "Wein- und Straßenfest",
+      "location": "Weingarten, Baden",
+      "categories": ["tradition"],
+      "type": "symbolic",
+      "description": "Biennial wine and street festival in the historic center. One of the region's major wine celebrations.",
+      "coordinates": [49.0518, 8.5315],
+      "images": [],
+      "maker": null,
+      "year": null,
+      "url": "https://www.weingarten-baden.de/"
+    },
+    {
+      "id": 13,
+      "title": "Weinwandertag",
+      "location": "Weingarten, Baden",
+      "categories": ["tradition"],
+      "type": "symbolic",
+      "description": "Annual wine hiking day held on the first Sunday of September through the surrounding vineyards.",
+      "coordinates": [49.0520, 8.5310],
+      "images": [],
+      "maker": null,
+      "year": null,
+      "url": "https://www.weingarten-baden.de/"
     }
   ]
 }
