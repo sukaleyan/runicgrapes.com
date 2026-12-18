@@ -138,8 +138,9 @@
 
     /* Custom Leaflet popup */
     .stw-popup {
-      min-width: 200px;
-      max-width: 280px;
+      min-width: 180px;
+      max-width: 260px;
+      padding-top: 6px;
     }
 
     .stw-popup__image {
@@ -147,41 +148,41 @@
       height: 150px;
       object-fit: cover;
       object-position: center;
-      border-radius: 4px;
-      margin-bottom: 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
     }
 
     .stw-popup__title {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 14px;
       color: var(--color-burgundy);
-      margin: 0 0 4px 0;
+      margin: 0 0 2px 0;
       text-transform: lowercase;
     }
 
     .stw-popup__location {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--color-navy);
       opacity: 0.7;
-      margin: 0 0 8px 0;
+      margin: 0 0 4px 0;
     }
 
     .stw-popup__desc {
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 11px;
+      line-height: 1.4;
       color: var(--color-navy);
       margin: 0;
     }
 
     .stw-popup__category {
       display: inline-block;
-      font-size: 10px;
+      font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 2px 8px;
+      padding: 2px 6px;
       border-radius: 10px;
-      margin-top: 8px;
-      margin-bottom: 4px;
+      margin-top: 5px;
+      margin-bottom: 2px;
     }
 
     .stw-popup__category--trace { background: #891e19; color: white; }
@@ -294,12 +295,12 @@
 
     /* Leaflet overrides */
     .leaflet-popup-content-wrapper {
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 0;
     }
 
     .leaflet-popup-content {
-      margin: 12px;
+      margin: 10px 10px 8px 10px;
     }
 
     /* Footer link fix */
@@ -352,9 +353,9 @@
     /* Popup image grid */
     .stw-popup__images {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-      gap: 6px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
     }
 
     .stw-popup__images--single {
@@ -363,16 +364,16 @@
 
     .stw-popup__image {
       width: 100%;
-      height: 100px;
+      height: 80px;
       object-fit: cover;
       object-position: center;
-      border-radius: 4px;
+      border-radius: 3px;
       cursor: pointer;
       transition: opacity 0.2s;
     }
 
     .stw-popup__images--single .stw-popup__image {
-      height: 150px;
+      height: 120px;
     }
 
     .stw-popup__image:hover {
@@ -426,18 +427,19 @@
     .stw-popup__categories {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 8px;
-      margin-bottom: 4px;
+      gap: 3px;
+      margin-top: 5px;
+      margin-bottom: 2px;
     }
 
     /* Symbolic spot indicator */
     .stw-popup__type {
-      font-size: 10px;
+      font-size: 9px;
       color: var(--color-navy);
-      opacity: 0.6;
+      opacity: 0.5;
       font-style: italic;
-      margin-top: 6px;
+      margin-top: 4px;
+      margin-bottom: 0;
     }
   </style>
 </head>
@@ -625,8 +627,7 @@
       // Create custom marker icon (supports multiple categories and symbolic type)
       function createMarkerIcon(categories, type) {
         const isSymbolic = type === 'symbolic';
-        const size = 24;
-        const borderWidth = 3;
+        const size = 16;
 
         let background;
         if (categories.length === 1) {
@@ -644,8 +645,8 @@
 
         // Symbolic spots have hollow/outlined style
         const style = isSymbolic
-          ? `width: ${size}px; height: ${size}px; background: white; border: 3px solid ${categoryColors[categories[0]] || '#891e19'}; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3);`
-          : `width: ${size}px; height: ${size}px; background: ${background}; border: ${borderWidth}px solid white; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.3);`;
+          ? `width: ${size}px; height: ${size}px; background: rgba(255,255,255,0.9); border: 2px solid ${categoryColors[categories[0]] || '#891e19'}; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.2);`
+          : `width: ${size}px; height: ${size}px; background: ${background}; border: 2px solid rgba(255,255,255,0.9); border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.2);`;
 
         return L.divIcon({
           className: 'stw-marker',
