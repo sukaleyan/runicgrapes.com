@@ -241,6 +241,20 @@
       "makerUrl": null,
       "year": 1882,
       "url": "https://sagradafamilia.org/"
+    },
+    {
+      "id": 19,
+      "title": "L'Ours au Raisin",
+      "location": "Andlau, Alsace, France",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Bronze bear eating grapes, uniting Andlau's emblem with its wine heritage. The bear has been the town's symbol since the 9th century, when legend says one showed Empress Saint Richarde where to build her abbey. Donated by the Confrérie des Hospitaliers.",
+      "coordinates": [48.3866, 7.4169],
+      "images": ["images/stw-finds/andlau-bear-grapes.png"],
+      "maker": "Roland d'Andlau",
+      "makerUrl": null,
+      "year": 1998,
+      "url": "https://www.waymarking.com/waymarks/WMVWA4_LOurs_au_Raisin_Andlau_Alsace_France"
     }
   ]
 }
