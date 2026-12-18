@@ -774,10 +774,14 @@
           html += '<p class="stw-popup__type">Settlement heritage — not a physical location</p>';
         }
 
-        // External link (for traditions without images, etc.)
+        // Links row
+        const mapsUrl = `https://www.google.com/maps?q=${spot.coordinates[0]},${spot.coordinates[1]}`;
+        html += '<div class="stw-popup__links">';
+        html += `<a href="${mapsUrl}" target="_blank" rel="noopener" class="stw-popup__link">open in maps</a>`;
         if (spot.url) {
-          html += `<div class="stw-popup__links"><a href="${spot.url}" target="_blank" rel="noopener" class="stw-popup__link">more info →</a></div>`;
+          html += `<a href="${spot.url}" target="_blank" rel="noopener" class="stw-popup__link">more info →</a>`;
         }
+        html += '</div>';
 
         html += '</div>';
         return html;
