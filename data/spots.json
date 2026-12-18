@@ -184,6 +184,18 @@
       "makerUrl": null,
       "year": 1854,
       "url": "https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/points-of-interest/triton-s-terrace/"
+    },
+    {
+      "id": 15,
+      "title": "Putti Fountain",
+      "location": "Akhisar, Turkey",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Fountain featuring a putto (cherub) holding grapes. Akhisar, ancient Thyatira, has been a grape and raisin production center since antiquity.",
+      "coordinates": [38.92094577625494, 27.84100320528398],
+      "images": ["images/stw-finds/akhisar-putti-fountain.jpg"],
+      "maker": null,
+      "year": null
     }
   ]
 }
