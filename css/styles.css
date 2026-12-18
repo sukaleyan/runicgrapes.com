@@ -226,7 +226,7 @@ p:last-child {
 .header__logo {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
 }
 
 .header__logo img {
