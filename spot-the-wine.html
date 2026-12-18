@@ -423,6 +423,33 @@
       display: block;
     }
 
+    /* Lightbox zoom */
+    .stw-lightbox__img {
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .stw-lightbox__img--zoomed {
+      cursor: zoom-out;
+      max-width: none;
+      max-height: none;
+    }
+
+    .stw-lightbox__zoom-hint {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 12px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .stw-lightbox--gallery .stw-lightbox__zoom-hint {
+      bottom: 70px;
+    }
+
     /* Multiple category tags */
     .stw-popup__categories {
       display: flex;
@@ -440,6 +467,47 @@
       font-style: italic;
       margin-top: 4px;
       margin-bottom: 0;
+    }
+
+    /* Popup links */
+    .stw-popup__link {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--color-burgundy);
+      text-decoration: none;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border: 1px solid var(--color-burgundy);
+      border-radius: 12px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .stw-popup__link:hover {
+      background: var(--color-burgundy);
+      color: white;
+    }
+
+    .stw-popup__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .stw-popup__maker {
+      font-size: 10px;
+      color: var(--color-navy);
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+
+    .stw-popup__maker a {
+      color: var(--color-burgundy);
+      text-decoration: none;
+    }
+
+    .stw-popup__maker a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -606,6 +674,7 @@
     <img class="stw-lightbox__img" id="stw-lightbox-img" src="" alt="">
     <button class="stw-lightbox__nav stw-lightbox__nav--next" id="lightbox-next">&gt;</button>
     <div class="stw-lightbox__counter" id="lightbox-counter"></div>
+    <div class="stw-lightbox__zoom-hint">click to zoom</div>
   </div>
 
   <script src="js/main.js"></script>
@@ -684,6 +753,15 @@
           html += `<p class="stw-popup__desc">${spot.description}</p>`;
         }
 
+        // Maker credit with optional link
+        if (spot.maker) {
+          if (spot.makerUrl) {
+            html += `<p class="stw-popup__maker">By <a href="${spot.makerUrl}" target="_blank" rel="noopener">${spot.maker}</a></p>`;
+          } else {
+            html += `<p class="stw-popup__maker">By ${spot.maker}</p>`;
+          }
+        }
+
         // Multiple category tags
         html += '<div class="stw-popup__categories">';
         spot.categories.forEach(cat => {
@@ -694,6 +772,11 @@
         // Symbolic indicator
         if (spot.type === 'symbolic') {
           html += '<p class="stw-popup__type">Settlement heritage — not a physical location</p>';
+        }
+
+        // External link (for traditions without images, etc.)
+        if (spot.url) {
+          html += `<div class="stw-popup__links"><a href="${spot.url}" target="_blank" rel="noopener" class="stw-popup__link">more info →</a></div>`;
         }
 
         html += '</div>';
@@ -735,11 +818,44 @@
 
       function closeLightbox() {
         const lightbox = document.getElementById('stw-lightbox');
+        const img = document.getElementById('stw-lightbox-img');
         lightbox.classList.remove('stw-lightbox--open');
         lightbox.classList.remove('stw-lightbox--gallery');
+        img.classList.remove('stw-lightbox__img--zoomed');
+        img.style.transform = '';
         document.body.style.overflow = '';
         galleryImages = [];
         galleryIndex = 0;
+        zoomLevel = 1;
+      }
+
+      // Zoom functionality
+      let zoomLevel = 1;
+      const zoomStep = 0.5;
+      const maxZoom = 3;
+
+      function toggleZoom(e) {
+        const img = document.getElementById('stw-lightbox-img');
+
+        if (zoomLevel === 1) {
+          // Zoom in - calculate position to center on click point
+          zoomLevel = 2;
+          img.classList.add('stw-lightbox__img--zoomed');
+
+          const rect = img.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const percentX = (x / rect.width) * 100;
+          const percentY = (y / rect.height) * 100;
+
+          img.style.transformOrigin = `${percentX}% ${percentY}%`;
+          img.style.transform = `scale(${zoomLevel})`;
+        } else {
+          // Zoom out
+          zoomLevel = 1;
+          img.classList.remove('stw-lightbox__img--zoomed');
+          img.style.transform = '';
+        }
       }
 
       // Lightbox event listeners
@@ -748,18 +864,44 @@
           closeLightbox();
         }
       });
+      document.getElementById('stw-lightbox-img').addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleZoom(e);
+      });
       document.getElementById('lightbox-prev').addEventListener('click', function(e) {
         e.stopPropagation();
+        // Reset zoom when navigating
+        const img = document.getElementById('stw-lightbox-img');
+        img.classList.remove('stw-lightbox__img--zoomed');
+        img.style.transform = '';
+        zoomLevel = 1;
         prevImage();
       });
       document.getElementById('lightbox-next').addEventListener('click', function(e) {
         e.stopPropagation();
+        // Reset zoom when navigating
+        const img = document.getElementById('stw-lightbox-img');
+        img.classList.remove('stw-lightbox__img--zoomed');
+        img.style.transform = '';
+        zoomLevel = 1;
         nextImage();
       });
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowRight' && galleryImages.length > 1) nextImage();
-        if (e.key === 'ArrowLeft' && galleryImages.length > 1) prevImage();
+        if (e.key === 'ArrowRight' && galleryImages.length > 1) {
+          const img = document.getElementById('stw-lightbox-img');
+          img.classList.remove('stw-lightbox__img--zoomed');
+          img.style.transform = '';
+          zoomLevel = 1;
+          nextImage();
+        }
+        if (e.key === 'ArrowLeft' && galleryImages.length > 1) {
+          const img = document.getElementById('stw-lightbox-img');
+          img.classList.remove('stw-lightbox__img--zoomed');
+          img.style.transform = '';
+          zoomLevel = 1;
+          prevImage();
+        }
       });
 
       // Initialize map centered on Kraichgau region

@@ -31,13 +31,15 @@
       "id": 3,
       "title": "Winzer Sculpture",
       "location": "Heidelsheim, Baden",
-      "categories": ["trace"],
+      "categories": ["trace", "place"],
       "type": "physical",
-      "description": "Red sandstone sculpture of a winegrower pouring grapes into a wine press. Carved from a 2-meter tall, 4-ton sandstone block. Community participation project at Rebstöckleplatz.",
+      "description": "Red sandstone sculpture of a winegrower pouring grapes into a historic wine press. Carved from a 2-meter tall, 4-ton sandstone block by sculptor Sonja Stadelwieser-Spiegel. Community participation project at Rebstöckleplatz, where the original press once stood.",
       "coordinates": [49.10257, 8.64182],
       "images": ["images/stw-finds/heidelsheim-winzer-sculpture.jpg"],
       "maker": "Sonja Stadelwieser-Spiegel",
-      "year": null
+      "makerUrl": "https://www.spiegel-art.de/",
+      "year": null,
+      "url": null
     },
     {
       "id": 4,
@@ -73,7 +75,8 @@
       "coordinates": [49.1015, 8.6420],
       "images": [],
       "maker": null,
-      "year": null
+      "year": null,
+      "url": "https://hmkr.de/weinwanderung/"
     }
   ]
 }
