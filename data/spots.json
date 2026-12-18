@@ -77,6 +77,69 @@
       "maker": null,
       "year": null,
       "url": "https://hmkr.de/weinwanderung/"
+    },
+    {
+      "id": 7,
+      "title": "Walksches Haus Sign",
+      "location": "Weingarten, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Ornate wrought iron sign at Walksches Haus (Marktplatz 7). The building dates to 1509, rebuilt 1701, now a Romantik Hotel.",
+      "coordinates": [49.05156926923186, 8.531913317016588],
+      "images": ["images/stw-finds/weingarten-walksches-haus-sign.jpg"],
+      "maker": null,
+      "year": null
+    },
+    {
+      "id": 8,
+      "title": "Rathaus Grape Motifs",
+      "location": "Weingarten, Baden",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Town hall featuring wrought iron clock with grapevine ornamentation and grape cartouche on the facade.",
+      "coordinates": [49.05191573209426, 8.531827044454758],
+      "images": [
+        "images/stw-finds/weingarten-rathaus-clock.jpg",
+        "images/stw-finds/weingarten-rathaus-facade.jpg"
+      ],
+      "maker": null,
+      "year": null
+    },
+    {
+      "id": 9,
+      "title": "Harvest Mural",
+      "location": "Weingarten, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Wall mural depicting grape harvest scene, dating to 1953.",
+      "coordinates": [49.05284684663487, 8.530956706735175],
+      "images": ["images/stw-finds/weingarten-harvest-mural.jpg"],
+      "maker": null,
+      "year": 1953
+    },
+    {
+      "id": 10,
+      "title": "Winzer Sculpture",
+      "location": "Weingarten, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Red sandstone sculpture of a winegrower.",
+      "coordinates": [49.050303725633924, 8.532104953508638],
+      "images": ["images/stw-finds/weingarten-winzer-sculpture.jpg"],
+      "maker": null,
+      "year": null
+    },
+    {
+      "id": 11,
+      "title": "Grape Fountain",
+      "location": "Weingarten, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Fountain featuring grape cluster motif.",
+      "coordinates": [49.051970762280675, 8.530276379978204],
+      "images": ["images/stw-finds/weingarten-grape-fountain.jpg"],
+      "maker": null,
+      "year": null
     }
   ]
 }
