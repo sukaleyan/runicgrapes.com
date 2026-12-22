@@ -693,13 +693,30 @@
         maker: '#2b3249'
       };
 
-      // Calculate marker size based on zoom level
+      // Calculate marker size based on zoom level (10 distinct sizes)
       function getMarkerSize(zoom) {
-        // Scale: zoom 3 → 6px, zoom 8 → 10px, zoom 13 → 14px, zoom 18 → 18px
-        const minZoom = 3, maxZoom = 18;
-        const minSize = 6, maxSize = 18;
-        const clampedZoom = Math.max(minZoom, Math.min(maxZoom, zoom));
-        return minSize + ((clampedZoom - minZoom) / (maxZoom - minZoom)) * (maxSize - minSize);
+        // Size lookup: each zoom level has a specific size
+        // Bigger when zoomed in, smaller when zoomed out
+        const sizeMap = {
+          3: 4,
+          4: 5,
+          5: 6,
+          6: 7,
+          7: 8,
+          8: 9,
+          9: 10,
+          10: 12,
+          11: 14,
+          12: 16,
+          13: 18,
+          14: 20,
+          15: 22,
+          16: 24,
+          17: 26,
+          18: 28
+        };
+        const clampedZoom = Math.max(3, Math.min(18, Math.round(zoom)));
+        return sizeMap[clampedZoom] || 14;
       }
 
       // Create custom marker icon (supports multiple categories and symbolic type)
