@@ -693,10 +693,19 @@
         maker: '#2b3249'
       };
 
+      // Calculate marker size based on zoom level
+      function getMarkerSize(zoom) {
+        // Scale: zoom 3 → 6px, zoom 8 → 10px, zoom 13 → 14px, zoom 18 → 18px
+        const minZoom = 3, maxZoom = 18;
+        const minSize = 6, maxSize = 18;
+        const clampedZoom = Math.max(minZoom, Math.min(maxZoom, zoom));
+        return minSize + ((clampedZoom - minZoom) / (maxZoom - minZoom)) * (maxSize - minSize);
+      }
+
       // Create custom marker icon (supports multiple categories and symbolic type)
-      function createMarkerIcon(categories, type) {
+      function createMarkerIcon(categories, type, zoom) {
         const isSymbolic = type === 'symbolic';
-        const size = 16;
+        const size = zoom ? getMarkerSize(zoom) : 14;
 
         let background;
         if (categories.length === 1) {
@@ -936,10 +945,11 @@
           document.getElementById('spot-count').textContent = spots.length;
 
           // Create markers
+          const currentZoom = map.getZoom();
           spots.forEach(spot => {
             if (spot.coordinates && spot.coordinates.length === 2) {
               const marker = L.marker(spot.coordinates, {
-                icon: createMarkerIcon(spot.categories, spot.type)
+                icon: createMarkerIcon(spot.categories, spot.type, currentZoom)
               });
 
               marker.bindPopup(createPopupContent(spot), {
@@ -948,6 +958,7 @@
 
               marker.addTo(map);
               marker.categories = spot.categories; // Store as array
+              marker.spotType = spot.type; // Store type for icon recreation
               allMarkers.push(marker);
 
               // Add marker to each of its categories
@@ -964,6 +975,14 @@
             const group = L.featureGroup(allMarkers);
             map.fitBounds(group.getBounds().pad(0.2));
           }
+
+          // Update marker sizes on zoom
+          map.on('zoomend', function() {
+            const zoom = map.getZoom();
+            allMarkers.forEach(marker => {
+              marker.setIcon(createMarkerIcon(marker.categories, marker.spotType, zoom));
+            });
+          });
 
           // Set up legend filtering
           const legendItems = document.querySelectorAll('.stw-map-legend__item');

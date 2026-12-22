@@ -289,48 +289,24 @@
     },
     {
       "id": 22,
-      "title": "Faun from a Bacchic Procession",
+      "title": "Bode Museum Wine Traces",
       "location": "Bode Museum, Berlin, Germany",
       "categories": ["trace", "place"],
       "type": "physical",
-      "description": "Marble faun bringing grapes lustfully to his mouth — a follower of Bacchus. Carved in Rome by Camillo Rusconi (1727–28) after an antique original in Villa Albani. Completed by his student Giuseppe Rusconi after the master's death.",
+      "description": "Three Bacchic sculptures spanning antiquity to Baroque. A Roman sarcophagus (c. 270 CE) with erotes harvesting grapes. A marble satyr with panther by Pietro and Gian Lorenzo Bernini (c. 1615) — water once flowed from the grapes. A faun by Camillo Rusconi (1727–28) bringing grapes to his mouth.",
       "coordinates": [52.5219, 13.3948],
-      "images": ["images/stw-finds/berlin-bode-museum-faun.jpg"],
-      "maker": "Camillo Rusconi",
+      "images": [
+        "images/stw-finds/berlin-bode-museum-sarcophagus.jpg",
+        "images/stw-finds/berlin-bode-museum-satyr-panther.jpg",
+        "images/stw-finds/berlin-bode-museum-faun.jpg"
+      ],
+      "maker": null,
       "makerUrl": null,
-      "year": 1728,
-      "url": "https://smb.museum-digital.de/index.php?oges=140821&t=objekt"
+      "year": null,
+      "url": "https://www.smb.museum/en/museums-institutions/bode-museum/home/"
     },
     {
       "id": 23,
-      "title": "Frieze Sarcophagus with Grape Harvest",
-      "location": "Bode Museum, Berlin, Germany",
-      "categories": ["trace", "place"],
-      "type": "physical",
-      "description": "Roman sarcophagus (c. 270 CE) with four seasonal scenes. The grape harvest shows erotes gathering grapes beneath heavy vines — autumn's abundance on a landowner's estate. From Rome or Campania, donated by Wilhelm Bode in 1910.",
-      "coordinates": [52.5219, 13.3948],
-      "images": ["images/stw-finds/berlin-bode-museum-sarcophagus.jpg"],
-      "maker": null,
-      "makerUrl": null,
-      "year": 270,
-      "url": "https://search.smb.museum/object/obj-1420802"
-    },
-    {
-      "id": 24,
-      "title": "Satyr with Panther",
-      "location": "Bode Museum, Berlin, Germany",
-      "categories": ["trace", "place"],
-      "type": "physical",
-      "description": "Marble fountain sculpture of a satyr bringing grape-laden branches to his mouth while a panther drinks below. Created in Rome by Pietro Bernini and his teenage son Gian Lorenzo Bernini (c. 1615). Water originally flowed from the grapes — Bacchic excess made functional.",
-      "coordinates": [52.5219, 13.3948],
-      "images": ["images/stw-finds/berlin-bode-museum-satyr-panther.jpg"],
-      "maker": "Pietro & Gian Lorenzo Bernini",
-      "makerUrl": null,
-      "year": 1615,
-      "url": "https://search.smb.museum/object/obj-867943"
-    },
-    {
-      "id": 25,
       "title": "Max Ingrand Eucharist Window",
       "location": "Cathédrale Saint-Paul, Liège, Belgium",
       "categories": ["trace", "place"],
@@ -347,7 +323,7 @@
       "url": null
     },
     {
-      "id": 26,
+      "id": 24,
       "title": "Ceresbrunnen",
       "location": "Markthalle, Stuttgart, Germany",
       "categories": ["trace", "place"],
@@ -361,7 +337,7 @@
       "url": "http://foerderverein-alt-stuttgart.de/projekte_ceresbrunnen.html"
     },
     {
-      "id": 27,
+      "id": 25,
       "title": "Sparkassenbrunnen",
       "location": "Stiftstraße, Stuttgart, Germany",
       "categories": ["trace"],
@@ -375,7 +351,7 @@
       "url": "https://www.stiftung-stuttgarter-bruennele.de/sparkassen-brunnen/"
     },
     {
-      "id": 28,
+      "id": 26,
       "title": "Ratskeller Portal",
       "location": "Römer, Frankfurt, Germany",
       "categories": ["trace", "place"],
@@ -387,6 +363,51 @@
       "makerUrl": null,
       "year": 1905,
       "url": "https://www.waymarking.com/waymarks/wm10NY4_Ratskeller_Frankfurt_am_Main_Germany"
+    },
+    {
+      "id": 27,
+      "title": "Blaundos Rock-Cut Tombs",
+      "location": "Blaundos (Sülümenli), Uşak, Turkey",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Rock-cut tombs of the ancient city of Blaundos, with painted ceilings from the 2nd century CE. Vine tendrils, grape clusters, and floral motifs cover the burial chambers — wine imagery in the realm of the dead.",
+      "coordinates": [38.358549645698666, 29.211937725395952],
+      "images": [
+        "images/stw-finds/blaundos-tomb-1.jpg",
+        "images/stw-finds/blaundos-tomb-2.jpg"
+      ],
+      "maker": null,
+      "makerUrl": null,
+      "year": null,
+      "url": "https://dergipark.org.tr/tr/download/article-file/5375818"
+    },
+    {
+      "id": 28,
+      "title": "Spies of Canaan Gevelsteen",
+      "location": "Beestenmarkt 14, Leiden, Netherlands",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Stone relief depicting the Spies of Canaan (Numbers 13:23) — two men carrying an enormous grape cluster on a pole, returning from the Promised Land. Inscription: 'INT LAT VAN BELOFTEN - IN DE NIEVESTADT' (In the Land of Promises - In the New City). Made c. 1611–12 during Leiden's urban expansion, drawing a parallel between new settlers and the discovery of the Promised Land. Restored 1938.",
+      "coordinates": [52.1633, 4.4856],
+      "images": ["images/stw-finds/leiden-spies-of-canaan.jpg"],
+      "maker": null,
+      "makerUrl": null,
+      "year": 1612,
+      "url": "https://www.wikidata.org/wiki/Q17335007"
+    },
+    {
+      "id": 29,
+      "title": "Blumenstraße Fruit Garland",
+      "location": "Blumenstraße, Heidelberg, Germany",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Sandstone building corner with carved cartouche and fruit garland featuring grape clusters. Wilhelmine-era architecture (c. 1900–1910) in Heidelberg's protected Weststadt district.",
+      "coordinates": [49.403893594246696, 8.692204313169643],
+      "images": ["images/stw-finds/heidelberg-blumenstrasse.jpg"],
+      "maker": null,
+      "makerUrl": null,
+      "year": null,
+      "url": null
     }
   ]
 }
