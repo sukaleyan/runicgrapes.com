@@ -408,6 +408,24 @@
       "makerUrl": null,
       "year": null,
       "url": null
+    },
+    {
+      "id": 30,
+      "title": "Kloster Mariastein",
+      "location": "Mariastein, Solothurn, Switzerland",
+      "categories": ["trace", "place"],
+      "type": "physical",
+      "description": "Benedictine monastery and Switzerland's second most important pilgrimage site. Grape and vine motifs in the altar and tapestry. The monks have produced white wine here since the 17th century.",
+      "coordinates": [47.476389009808294, 7.492307347724783],
+      "images": [
+        "images/stw-finds/mariastein-altar-1.jpg",
+        "images/stw-finds/mariastein-altar-2.jpg",
+        "images/stw-finds/mariastein-tapestry.jpg"
+      ],
+      "maker": null,
+      "makerUrl": null,
+      "year": null,
+      "url": "https://www.kloster-mariastein.ch/en/"
     }
   ]
 }
