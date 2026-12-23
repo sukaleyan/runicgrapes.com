@@ -426,6 +426,22 @@
       "makerUrl": null,
       "year": null,
       "url": "https://www.kloster-mariastein.ch/en/"
+    },
+    {
+      "id": 31,
+      "title": "Autumn as Bacchus",
+      "location": "Schlossgarten, Bruchsal, Baden",
+      "categories": ["trace"],
+      "type": "physical",
+      "description": "Autumn, dressed as the wine god: vine leaves in his hair, a basket of grapes at his side, a goat under his arm and a satyr at his feet. Part of a Four Seasons cycle made for the prince-bishop's palace garden. The figure here is a copy; the original is in the Harvard Art Museums.",
+      "coordinates": [49.12952, 8.59629],
+      "images": [
+        "images/stw-finds/bruchsal-schlossgarten-bacchus.jpg"
+      ],
+      "maker": "Workshop of Johann Joachim Günther",
+      "makerUrl": null,
+      "year": "c. 1760–1765",
+      "url": "https://harvardartmuseums.org/collections/object/228690"
     }
   ]
 }
