@@ -737,10 +737,10 @@
       };
 
       // Dot sizes: 10 levels, one per zoom step.
-      // 8px at the widest zoom (3), about +1.3px per step, 20px from town level (12) inwards.
+      // 6px at the widest zoom (3), about +1.1px per step, 16px from town level (12) inwards.
       // Outline and shadow scale with the dot (see .stw-dot in the CSS).
       const MIN_ZOOM = 3;
-      const DOT_SIZES = [8, 9.5, 11, 12, 13.5, 15, 16, 17.5, 19, 20];
+      const DOT_SIZES = [6, 7.1, 8.2, 9.3, 10.4, 11.6, 12.7, 13.8, 14.9, 16];
 
       function getDotSize(zoom) {
         const level = Math.round(zoom) - MIN_ZOOM;
@@ -762,7 +762,7 @@
         return L.divIcon({
           className: 'stw-marker',
           html: dot,
-          iconSize: [22, 22], // constant click area, the dot is centred inside
+          iconSize: [18, 18], // constant click area, the dot is centred inside
           popupAnchor: [0, -8]
         });
       }
