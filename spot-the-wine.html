@@ -388,6 +388,10 @@
       grid-template-columns: 1fr;
     }
 
+    .stw-popup__images--four {
+      grid-template-columns: 1fr 1fr;
+    }
+
     .stw-popup__image {
       width: 100%;
       height: 80px;
@@ -761,7 +765,8 @@
 
         // Images grid
         if (spot.images && spot.images.length > 0) {
-          const gridClass = spot.images.length === 1 ? 'stw-popup__images stw-popup__images--single' : 'stw-popup__images';
+          const gridModifiers = { 1: ' stw-popup__images--single', 4: ' stw-popup__images--four' };
+          const gridClass = 'stw-popup__images' + (gridModifiers[spot.images.length] || '');
           html += `<div class="${gridClass}">`;
           spot.images.forEach((img, index) => {
             const imagesJson = JSON.stringify(spot.images).replace(/"/g, '&quot;');

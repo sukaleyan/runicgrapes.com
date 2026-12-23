@@ -449,17 +449,36 @@
       "location": "Copenhagen, Denmark",
       "categories": ["maker"],
       "type": "city",
-      "description": "Visual artist born in Istanbul, working with paint, thread and old cloth. She retells Greek and Roman myths in a gentler voice, and wine keeps finding its way in: a bottle, two glasses, a shared table. For her, wine is a symbol of dialogue and intimacy.",
+      "description": "Visual artist born in Istanbul, working with paint, thread and old cloth. She retells Greek and Roman myths in a gentler voice, and wine keeps finding its way in: a bottle, two glasses, a candle. For her, wine is a symbol of dialogue and intimacy.",
       "coordinates": [55.6867, 12.5701],
       "images": [
-        "images/stw-finds/mine-burckin-daphne.jpg",
-        "images/stw-finds/mine-burckin-table.jpg",
-        "images/stw-finds/mine-burckin-portrait.jpg"
+        "images/stw-finds/mine-burckin-vino.jpg",
+        "images/stw-finds/mine-burckin-portrait.jpg",
+        "images/stw-finds/mine-burckin-wine-glass.jpg",
+        "images/stw-finds/mine-burckin-daphne.jpg"
       ],
       "maker": null,
       "makerUrl": null,
       "year": null,
-      "url": "https://runicgrapes.com/artists/mine-burckin.html"
+      "url": "https://www.mineburckin.com/"
+    },
+    {
+      "id": 33,
+      "title": "Jean-Luc Maniouloux",
+      "location": "Paris, France",
+      "categories": ["maker"],
+      "type": "city",
+      "description": "Artist who turns emptied bottles of great wine into scenes of release: the glass shatters and butterflies rise from it. He sees the bottle as a chrysalis, holding something that time has transformed. People also bring him the bottle from a special occasion, to be made into a work of art.",
+      "coordinates": [48.8566, 2.3522],
+      "images": [
+        "images/stw-finds/maniouloux-haut-brion.jpg",
+        "images/stw-finds/maniouloux-armand-de-brignac.jpg",
+        "images/stw-finds/maniouloux-perrier-jouet.jpg"
+      ],
+      "maker": null,
+      "makerUrl": null,
+      "year": null,
+      "url": "https://www.jeanlucmaniouloux.com/oeuvres-art-in-wine"
     }
   ]
 }
