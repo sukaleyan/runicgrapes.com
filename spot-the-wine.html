@@ -94,6 +94,11 @@
       width: 100%;
     }
 
+    /* Quiet base map, so the dots are the only strong colour */
+    #stw-map .leaflet-tile-pane {
+      filter: grayscale(1) sepia(0.25) contrast(0.6) brightness(1.27);
+    }
+
     /* Map dots: everything scales from --dot-size, set per zoom level */
     .stw-marker {
       display: flex;
@@ -106,18 +111,26 @@
       width: var(--dot-size, 10px);
       height: var(--dot-size, 10px);
       border-radius: 50%;
+      background: var(--split);
       box-shadow:
-        0 0 0 calc(var(--dot-size, 10px) * 0.1) white,
-        0 calc(var(--dot-size, 10px) * 0.1) calc(var(--dot-size, 10px) * 0.35) calc(var(--dot-size, 10px) * 0.1) rgba(0, 0, 0, 0.5);
+        0 0 0 calc(var(--dot-size, 10px) * 0.12) white,
+        0 calc(var(--dot-size, 10px) * 0.08) calc(var(--dot-size, 10px) * 0.35) calc(var(--dot-size, 10px) * 0.12) rgba(0, 0, 0, 0.55);
       transition: width 0.25s, height 0.25s;
     }
 
     .stw-dot--symbolic {
       background: white;
       box-shadow:
-        inset 0 0 0 calc(var(--dot-size, 10px) * 0.2) currentColor,
-        0 0 0 calc(var(--dot-size, 10px) * 0.1) white,
-        0 calc(var(--dot-size, 10px) * 0.1) calc(var(--dot-size, 10px) * 0.35) calc(var(--dot-size, 10px) * 0.1) rgba(0, 0, 0, 0.5);
+        inset 0 0 0 calc(var(--dot-size, 10px) * 0.28) var(--main),
+        0 0 0 calc(var(--dot-size, 10px) * 0.12) white,
+        0 calc(var(--dot-size, 10px) * 0.08) calc(var(--dot-size, 10px) * 0.35) calc(var(--dot-size, 10px) * 0.12) rgba(0, 0, 0, 0.55);
+    }
+
+    .stw-map--wide .stw-dot {
+      background: var(--active, var(--main));
+      box-shadow:
+        0 0 0 calc(var(--dot-size, 10px) * 0.12) white,
+        0 calc(var(--dot-size, 10px) * 0.08) calc(var(--dot-size, 10px) * 0.35) calc(var(--dot-size, 10px) * 0.12) rgba(0, 0, 0, 0.55);
     }
 
     .stw-map-legend {
@@ -724,10 +737,10 @@
       };
 
       // Dot sizes: 10 levels, one per zoom step.
-      // 4px at the widest zoom (3), about +0.9px per step, 12px from town level (12) inwards.
+      // 8px at the widest zoom (3), about +1.3px per step, 20px from town level (12) inwards.
       // Outline and shadow scale with the dot (see .stw-dot in the CSS).
       const MIN_ZOOM = 3;
-      const DOT_SIZES = [4, 4.9, 5.8, 6.7, 7.6, 8.4, 9.3, 10.2, 11.1, 12];
+      const DOT_SIZES = [8, 9.5, 11, 12, 13.5, 15, 16, 17.5, 19, 20];
 
       function getDotSize(zoom) {
         const level = Math.round(zoom) - MIN_ZOOM;
@@ -743,14 +756,14 @@
 
         // Symbolic spots have hollow/outlined style
         const dot = type === 'symbolic'
-          ? `<span class="stw-dot stw-dot--symbolic" style="color: ${colors[0]}"></span>`
-          : `<span class="stw-dot" style="background: linear-gradient(135deg, ${stops})"></span>`;
+          ? `<span class="stw-dot stw-dot--symbolic" style="--main: ${colors[0]}"></span>`
+          : `<span class="stw-dot" style="--main: ${colors[0]}; --split: linear-gradient(135deg, ${stops})"></span>`;
 
         return L.divIcon({
           className: 'stw-marker',
           html: dot,
-          iconSize: [16, 16], // constant click area, the dot is centred inside
-          popupAnchor: [0, -6]
+          iconSize: [22, 22], // constant click area, the dot is centred inside
+          popupAnchor: [0, -8]
         });
       }
 
@@ -955,7 +968,10 @@
 
       // Resize dots together with the zoom animation
       function updateDotSize(zoom) {
-        map.getContainer().style.setProperty('--dot-size', getDotSize(zoom) + 'px');
+        const container = map.getContainer();
+        container.style.setProperty('--dot-size', getDotSize(zoom) + 'px');
+        // Small dots get one solid colour; two-colour and hollow dots start at regional level
+        container.classList.toggle('stw-map--wide', Math.round(zoom) < 8);
       }
       updateDotSize(map.getZoom());
       map.on('zoomanim', e => updateDotSize(e.zoom));
@@ -1019,6 +1035,13 @@
               // Update active state
               legendItems.forEach(el => el.classList.remove('stw-map-legend__item--active'));
               this.classList.add('stw-map-legend__item--active');
+
+              // Small dots take the colour of the chosen category
+              if (category === 'all') {
+                map.getContainer().style.removeProperty('--active');
+              } else {
+                map.getContainer().style.setProperty('--active', categoryColors[category]);
+              }
 
               // Filter markers
               if (category === 'all') {
