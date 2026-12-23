@@ -618,7 +618,7 @@
     <div class="container">
       <div class="stw-map-section__header">
         <h2>explore the map</h2>
-        <p class="stw-map-section__count"><span id="spot-count">0</span> spots documented</p>
+        <p class="stw-map-section__count"><span id="spot-count">0</span> <span id="spot-word">spots</span> documented</p>
       </div>
 
       <div class="stw-map-container">
@@ -798,10 +798,17 @@
           html += '<p class="stw-popup__type">Settlement heritage — not a physical location</p>';
         }
 
+        // Makers are placed by city, not by address
+        if (spot.type === 'city') {
+          html += '<p class="stw-popup__type">Based in this city — not an exact address</p>';
+        }
+
         // Links row
         const mapsUrl = `https://www.google.com/maps?q=${spot.coordinates[0]},${spot.coordinates[1]}`;
         html += '<div class="stw-popup__links">';
-        html += `<a href="${mapsUrl}" target="_blank" rel="noopener" class="stw-popup__link">open in maps</a>`;
+        if (spot.type !== 'city') {
+          html += `<a href="${mapsUrl}" target="_blank" rel="noopener" class="stw-popup__link">open in maps</a>`;
+        }
         if (spot.url) {
           html += `<a href="${spot.url}" target="_blank" rel="noopener" class="stw-popup__link">more info →</a>`;
         }
@@ -1013,12 +1020,14 @@
                 // Show all markers
                 allMarkers.forEach(marker => marker.addTo(map));
                 document.getElementById('spot-count').textContent = allMarkers.length;
+                document.getElementById('spot-word').textContent = 'spots';
               } else {
                 // Hide all, then show markers that have this category
                 allMarkers.forEach(marker => map.removeLayer(marker));
                 const matchingMarkers = allMarkers.filter(m => m.categories.includes(category));
                 matchingMarkers.forEach(marker => marker.addTo(map));
                 document.getElementById('spot-count').textContent = matchingMarkers.length;
+                document.getElementById('spot-word').textContent = matchingMarkers.length === 1 ? 'spot' : 'spots';
               }
             });
           });
